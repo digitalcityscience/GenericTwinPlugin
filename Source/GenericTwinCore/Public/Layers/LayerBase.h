@@ -83,6 +83,9 @@ public:
 	void SetVisibility(FTwinWorldContext &TwinWorldCtx, bool NewVisibility);
 	bool GetVisibility() const;
 
+	void SetDisplayName(const FString &DisplayName);
+	const FString& GetDisplayName() const;
+
 	void SetLayerId(int32 LayerId);
 	int32 GetLayerId() const;
 
@@ -97,6 +100,7 @@ protected:
 
 	SLayerMetaData							m_MetaData;
 	ELayerContentType						m_ContentType;
+	FString									m_DisplayName;
 	FString									m_CustomName;
 
 	int32									m_LayerId = 0;
@@ -155,6 +159,11 @@ inline int32 ULayerBase::GetLayerId() const
 	return m_LayerId;
 }
 
+inline void ULayerBase::SetDisplayName(const FString &DisplayName)
+{
+	m_DisplayName = DisplayName;
+}
+
 inline void ULayerBase::SetCustomName(const FString &CustomName)
 {
 	m_CustomName = CustomName;
@@ -165,6 +174,10 @@ inline const FString& ULayerBase::GetCustomName() const
 	return m_CustomName;
 }
 
+inline const FString& ULayerBase::GetDisplayName() const
+{
+	return m_DisplayName;
+}
 
 inline void ULayerBase::AddLayerDependency(GenericTwin::LayerDependencyBasePtr &Dependency)
 {

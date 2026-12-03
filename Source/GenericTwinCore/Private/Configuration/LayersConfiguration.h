@@ -34,6 +34,7 @@ class FJsonObject;
 struct SLayerConfiguration
 {
 	FString							Type;
+	FString							DisplayName;
 	FString							CustomName;
 	TSharedPtr<FJsonObject>			Dependency;
 	TSharedPtr<FJsonObject>			Parameters;

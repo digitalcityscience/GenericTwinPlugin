@@ -64,6 +64,7 @@ void ULayerManager::Initialize(FTwinWorldContext &TwinWorldContext, const struct
 		if(layer)
 		{
 			layer->SetCustomName(layerCfg.CustomName);
+			layer->SetDisplayName(layerCfg.DisplayName);
 			
 			if(layerCfg.Dependency)
 			{

@@ -55,6 +55,9 @@ TSharedPtr<SGenericConfigurationBase> SLayersConfiguration::parse(TSharedPtr<FJs
 
 					layerCfg.Type = ((*valueObject)->GetStringField("layer_type"));
 
+					if ((*valueObject)->HasTypedField<EJson::String>("display_name"))
+						layerCfg.DisplayName = ((*valueObject)->GetStringField("display_name"));
+
 					if ((*valueObject)->HasTypedField<EJson::String>("custom_name"))
 						layerCfg.CustomName = ((*valueObject)->GetStringField("custom_name"));
 

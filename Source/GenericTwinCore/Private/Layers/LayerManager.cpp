@@ -111,17 +111,21 @@ void ULayerManager::Shutdown()
 	}
 }
 
-void ULayerManager::CreateLayer(const FString &LayerType, const TSharedPtr<FJsonObject> &Parameters)
+ULayerBase* ULayerManager::CreateLayer(const FString &LayerType, const TSharedPtr<FJsonObject> &Parameters)
 {
+	ULayerBase *layer = nullptr;
+
 	if(m_TwinWorldContext)
 	{
-		ULayerBase *layer = LayerRepository::GetInstance().CreateLayer(*m_TwinWorldContext, LayerType, Parameters);
+		layer = LayerRepository::GetInstance().CreateLayer(*m_TwinWorldContext, LayerType, Parameters);
 		if(layer)
 		{
 			UE_LOG(LogLayerManager, Log, TEXT("Layer %s created"), *(LayerType));
 			m_LayersToInitialize.Add(layer);
 		}
 	}
+
+	return layer;
 }
 
 void ULayerManager::AddLayer(ULayerBase &Layer)

@@ -70,7 +70,7 @@ public:
 	ULayerBase* GetLayerOfType(const FString &LayerType) const;
 	TArray<ULayerBase*> GetLayersOfType(const FString &LayerType) const;
 
-	void CreateLayer(const FString &LayerType, const TSharedPtr<FJsonObject> &Parameters);
+	ULayerBase* CreateLayer(const FString &LayerType, const TSharedPtr<FJsonObject> &Parameters);
 
 	UPROPERTY(BlueprintCallable)
 	FOnLayerListUpdated					OnLayerListUpdated;
